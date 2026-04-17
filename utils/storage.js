@@ -8,29 +8,31 @@ export const FAVORITES_LIMIT = 200;
 export const HISTORY_LIMIT = 100;
 
 // Default settings - API Key must be configured by user
-let DEFAULT_SETTINGS = {
+const DEFAULT_SETTINGS = {
   apiKey: "", // User must configure their own API key in settings
   endpoint: "https://open.bigmodel.cn/api/paas/v4/chat/completions",
   model: "glm-4-flash",
   temperature: 0.2
 };
 
-// Try to load local development settings (not committed to git)
-try {
-  const localModule = await import('./storage.local.js');
-  if (localModule?.LOCAL_DEV_SETTINGS) {
-    DEFAULT_SETTINGS = { ...DEFAULT_SETTINGS, ...localModule.LOCAL_DEV_SETTINGS };
-    console.log('[SnapLingo] Using local development settings');
-  }
-} catch (error) {
-  // storage.local.js doesn't exist, use default settings
-  console.log('[SnapLingo] Using default settings (no local config)');
-}
+// Load local development settings without top-level await
+const localSettingsReady = import('./storage.local.js')
+  .then((localModule) => {
+    if (localModule?.LOCAL_DEV_SETTINGS) {
+      Object.assign(DEFAULT_SETTINGS, localModule.LOCAL_DEV_SETTINGS);
+      console.log('[SnapLingo] Using local development settings');
+    }
+  })
+  .catch(() => {
+    // storage.local.js doesn't exist, use default settings
+    console.log('[SnapLingo] Using default settings (no local config)');
+  });
 
 export { DEFAULT_SETTINGS };
 
 export async function initializeStorage() {
   try {
+    await localSettingsReady;
     const current = await chrome.storage.local.get([STORAGE_KEYS.settings, STORAGE_KEYS.favorites, STORAGE_KEYS.history]);
 
     if (!current[STORAGE_KEYS.settings]) {
@@ -53,6 +55,7 @@ export async function initializeStorage() {
 
 export async function getSettings() {
   try {
+    await localSettingsReady;
     const result = await chrome.storage.local.get(STORAGE_KEYS.settings);
     return {
       ...DEFAULT_SETTINGS,
@@ -65,6 +68,7 @@ export async function getSettings() {
 }
 
 export async function saveSettings(settings) {
+  await localSettingsReady;
   const nextSettings = {
     ...DEFAULT_SETTINGS,
     ...settings

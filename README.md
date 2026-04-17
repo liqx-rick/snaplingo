@@ -110,7 +110,7 @@ SnapLingo AI 是一个基于 AI 的英语学习助手（Chrome/Edge 扩展）。
 - 无自建云端账号系统，数据默认不上传到本扩展开发者服务
 - 仅在你触发翻译时，将选中文本发送到你配置的第三方 AI 接口
 
-详细隐私说明见 [PRIVACY.md](PRIVACY.md)。
+详细隐私说明：中文版见 [PRIVACY.md](PRIVACY.md)，英文版见 [PRIVACY.en.md](PRIVACY.en.md)。
 
 ## 调试与测试
 
