@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapLingo AI Extension Test Page</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #0f766e;
+        }
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+        }
+        .highlight {
+            background: #fffacd;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .instruction {
+            background: #e0f2fe;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        .checklist li {
+            padding: 8px;
+            margin: 5px 0;
+        }
+        .checklist li:before {
+            content: "☐ ";
+            font-size: 18px;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 SnapLingo AI Extension Test Page</h1>
+    
+    <div class="instruction">
+        <h2>测试步骤：</h2>
+        <ul class="checklist">
+            <li>打开浏览器开发者工具 (F12)</li>
+            <li>切换到 Console 标签页</li>
+            <li>查看是否有 [SnapLingo] 开头的日志</li>
+            <li>尝试选中下面的英文文本</li>
+            <li>按 <code>Alt + T</code> 或寻找 "AI译" 按钮</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Case 1: Single Word</h2>
+        <p>Select this word: <span class="highlight">beautiful</span></p>
+        <p>Expected: Should show word translation + explanation</p>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Case 2: Short Sentence</h2>
+        <p>Select this sentence: <span class="highlight">The quick brown fox jumps over the lazy dog.</span></p>
+        <p>Expected: Should show sentence translation + brief explanation</p>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Case 3: Long Text</h2>
+        <p>Select this paragraph: <span class="highlight">Artificial intelligence has become an integral part of modern technology. 
+        Machine learning algorithms are transforming industries from healthcare to finance. 
+        Natural language processing enables computers to understand and generate human language with increasing accuracy.</span></p>
+        <p>Expected: Should show translation only</p>
+    </div>
+
+    <div class="instruction">
+        <h2>📋 Debug Checklist</h2>
+        <p>如果功能不工作，请在 Console 中检查：</p>
+        <ol>
+            <li>是否看到: <code>[SnapLingo] Floating panel module loaded successfully.</code></li>
+            <li>是否看到: <code>[SnapLingo] Content script initialized successfully.</code></li>
+            <li>选中文本后是否有任何错误信息</li>
+            <li>按 Alt+T 后是否有任何错误信息</li>
+        </ol>
+        
+        <p><strong>如果没有看到初始化日志：</strong></p>
+        <ul>
+            <li>检查扩展是否在扩展管理页面中启用</li>
+            <li>尝试刷新此页面 (F5)</li>
+            <li>检查扩展是否有加载错误（扩展管理页中会显示错误）</li>
+        </ul>
+    </div>
+
+    <script>
+        // 添加客户端检测脚本
+        console.log('%c🧪 SnapLingo AI Test Page Loaded', 'color: #0f766e; font-weight: bold; font-size: 14px;');
+        console.log('Page URL:', window.location.href);
+        console.log('User Agent:', navigator.userAgent);
+        
+        // 检测 Edge 浏览器
+        const isEdge = /Edg/.test(navigator.userAgent);
+        if (isEdge) {
+            console.log('%c⚠️ Edge Browser Detected', 'color: orange; font-weight: bold;');
+            console.log('%cIf you see "Tracking Prevention" errors:', 'color: orange;');
+            console.log('%c1. Open Edge Settings → Privacy, search, and services', 'color: blue;');
+            console.log('%c2. Change Tracking prevention from "Strict" to "Balanced"', 'color: blue;');
+            console.log('%c3. Reload this page', 'color: blue;');
+            console.log('%c📖 See EDGE-SETUP.md for details', 'color: #0f766e;');
+        }
+        
+        console.log('Vue available:', typeof Vue !== 'undefined' ? '✓' : '✗');
+        console.log('AIDictFloatingPanel available:', typeof globalThis.AIDictFloatingPanel !== 'undefined' ? '✓' : '✗');
+        
+        // 监听选择事件
+        document.addEventListener('mouseup', () => {
+            const selection = window.getSelection();
+            const text = selection ? selection.toString().trim() : '';
+            if (text) {
+                console.log('📝 Text selected:', text.substring(0, 50) + (text.length > 50 ? '...' : ''));
+            }
+        });
+        
+        // 测试 storage 访问
+        if (typeof chrome !== 'undefined' && chrome.storage) {
+            chrome.storage.local.get(null, (result) => {
+                if (chrome.runtime.lastError) {
+                    console.error('%c❌ Storage Access Blocked!', 'color: red; font-weight: bold;');
+                    console.error('Error:', chrome.runtime.lastError.message);
+                    if (isEdge) {
+                        console.log('%c📖 Solution: Follow steps in EDGE-SETUP.md', 'color: orange; font-weight: bold;');
+                    }
+                } else {
+                    console.log('%c✅ Storage Access OK', 'color: green; font-weight: bold;');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "extName": {
+    "message": "SnapLingo AI - 英语学习助手",
+    "description": "Extension name shown in browser UI."
+  },
+  "extDescription": {
+    "message": "在真实阅读场景中学习英语。划词即查，AI 生成详细解释、语法分析与例句，支持记忆卡复习。",
+    "description": "Short extension description."
+  },
+  "actionTitle": {
+    "message": "SnapLingo AI - 英语学习助手",
+    "description": "Toolbar action tooltip title."
+  },
+  "translateSelectionCommand": {
+    "message": "翻译当前选中的文本",
+    "description": "Keyboard command description shown in extension shortcuts."
+  }
+}

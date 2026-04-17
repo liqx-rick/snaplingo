@@ -1,0 +1,18 @@
+{
+  "extName": {
+    "message": "SnapLingo AI",
+    "description": "Extension name shown in browser UI."
+  },
+  "extDescription": {
+    "message": "AI-powered intelligent translation assistant for seamless language learning.",
+    "description": "Short extension description."
+  },
+  "actionTitle": {
+    "message": "SnapLingo AI",
+    "description": "Toolbar action tooltip title."
+  },
+  "translateSelectionCommand": {
+    "message": "Translate the current text selection",
+    "description": "Keyboard command description shown in extension shortcuts."
+  }
+}

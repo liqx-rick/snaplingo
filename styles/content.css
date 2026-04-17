@@ -1,0 +1,565 @@
+#aidict-panel-root {
+  position: static;
+}
+
+.aidict-quick-trigger,
+.aidict-panel,
+.aidict-panel * {
+  box-sizing: border-box;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.aidict-quick-trigger {
+  all: initial;
+  position: fixed !important;
+  z-index: 2147483646 !important;
+  display: inline-block !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 8px 14px !important;
+  background: linear-gradient(135deg, #0f766e, #14b8a6) !important;
+  color: #f8fafc !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  box-shadow: 0 10px 24px rgba(15, 118, 110, 0.22) !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.aidict-panel {
+  all: initial;
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  width: 410px !important;
+  height: 600px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 18px !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-radius: 20px !important;
+  background: radial-gradient(circle at top right, rgba(45, 212, 191, 0.18), transparent 30%),
+    linear-gradient(180deg, #fffdf6 0%, #ffffff 100%) !important;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.2) !important;
+  color: #0f172a !important;
+  box-sizing: border-box !important;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.aidict-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: move;
+  user-select: none;
+}
+
+.aidict-panel--dragging {
+  cursor: move !important;
+}
+
+.aidict-panel__eyebrow {
+  margin: 0 0 4px;
+  color: #0f766e;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.aidict-panel__title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.aidict-icon-button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.aidict-panel__source {
+  margin: 14px 0 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(15, 118, 110, 0.08);
+  color: #134e4a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* 可编辑文本区域 */
+.aidict-panel__source-editable {
+  margin: 14px 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aidict-panel__source-input {
+  padding: 12px 14px;
+  border: 1px solid rgba(15, 118, 110, 0.2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #134e4a;
+  font-size: 13px;
+  line-height: 1.5;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  resize: vertical;
+  min-height: 60px;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.aidict-panel__source-input:focus {
+  outline: none;
+  border-color: #0f766e;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+}
+
+.aidict-panel__source-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.aidict-reparse-button {
+  align-self: flex-end;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.aidict-reparse-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
+}
+
+.aidict-reparse-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.aidict-reparse-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.aidict-panel__loading,
+.aidict-panel__error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 96px;
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.aidict-panel__loading {
+  background: rgba(248, 250, 252, 0.9);
+  color: #334155;
+}
+
+.aidict-panel__error {
+  background: rgba(254, 226, 226, 0.9);
+  color: #991b1b;
+  line-height: 1.5;
+}
+
+.aidict-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(15, 118, 110, 0.2);
+  border-top-color: #0f766e;
+  border-radius: 50%;
+  animation: aidict-spin 0.8s linear infinite;
+}
+
+.aidict-panel__body {
+  display: grid;
+  gap: 12px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.aidict-card {
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.aidict-card__label {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.aidict-card__toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.aidict-panel__translation,
+.aidict-panel__explanation {
+  margin: 0;
+  line-height: 1.6;
+  white-space: normal;
+}
+
+.aidict-panel__translation {
+  font-size: 15px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+/* Markdown样式 - Translation */
+.aidict-panel__translation h1,
+.aidict-panel__translation h2,
+.aidict-panel__translation h3,
+.aidict-panel__translation h4 {
+  margin: 12px 0 8px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+.aidict-panel__translation h1 { font-size: 18px; }
+.aidict-panel__translation h2 { font-size: 17px; }
+.aidict-panel__translation h3 { font-size: 16px; }
+.aidict-panel__translation h4 { font-size: 15px; }
+
+.aidict-panel__translation p {
+  margin: 6px 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.aidict-panel__translation p:first-child {
+  margin-top: 0;
+}
+
+.aidict-panel__translation p:last-child {
+  margin-bottom: 0;
+}
+
+.aidict-panel__translation p + p {
+  margin-top: 4px;
+}
+
+.aidict-panel__translation strong,
+.aidict-panel__translation b {
+  font-weight: 700;
+}
+
+.aidict-panel__translation code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.08);
+  color: #0f766e;
+  font-size: 14px;
+  font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.aidict-panel__translation ul,
+.aidict-panel__translation ol {
+  margin: 6px 0;
+  padding-left: 20px;
+  font-size: 15px;
+}
+
+.aidict-panel__translation li {
+  margin: 2px 0;
+  line-height: 1.6;
+}
+
+.aidict-panel__explanation {
+  color: #334155;
+  font-size: 13px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+/* Markdown样式 */
+.aidict-panel__explanation h1,
+.aidict-panel__explanation h2,
+.aidict-panel__explanation h3,
+.aidict-panel__explanation h4 {
+  margin: 8px 0 6px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+.aidict-panel__explanation h1:first-child,
+.aidict-panel__explanation h2:first-child,
+.aidict-panel__explanation h3:first-child,
+.aidict-panel__explanation h4:first-child {
+  margin-top: 0;
+}
+
+.aidict-panel__explanation h1 {
+  font-size: 16px;
+}
+
+.aidict-panel__explanation h2 {
+  font-size: 15px;
+}
+
+.aidict-panel__explanation h3 {
+  font-size: 14px;
+}
+
+.aidict-panel__explanation h4 {
+  font-size: 13px;
+}
+
+.aidict-panel__explanation p {
+  margin: 6px 0;
+  line-height: 1.6;
+}
+
+.aidict-panel__explanation p:first-child {
+  margin-top: 0;
+}
+
+.aidict-panel__explanation p:last-child {
+  margin-bottom: 0;
+}
+
+.aidict-panel__explanation p + p {
+  margin-top: 4px;
+}
+
+.aidict-panel__explanation strong,
+.aidict-panel__explanation b {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.aidict-panel__explanation em,
+.aidict-panel__explanation i {
+  font-style: italic;
+}
+
+.aidict-panel__explanation code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.08);
+  color: #0f766e;
+  font-size: 12px;
+  font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.aidict-panel__explanation pre {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.05);
+  overflow-x: auto;
+}
+
+.aidict-panel__explanation pre code {
+  padding: 0;
+  background: none;
+}
+
+.aidict-panel__explanation ul,
+.aidict-panel__explanation ol {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+
+.aidict-panel__explanation li {
+  margin: 2px 0;
+  line-height: 1.6;
+}
+
+.aidict-panel__explanation blockquote {
+  margin: 6px 0;
+  padding-left: 12px;
+  border-left: 3px solid #0f766e;
+  color: #475569;
+}
+
+.aidict-panel__explanation a {
+  color: #0f766e;
+  text-decoration: underline;
+}
+
+.aidict-panel__explanation a:hover {
+  color: #14b8a6;
+}
+
+.aidict-panel__examples {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.aidict-phrases-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  display: block;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.aidict-phrases-table tbody {
+  display: table;
+  width: 100%;
+}
+
+.aidict-phrases-table__phrase {
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px 4px 0;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.aidict-phrases-table__translation {
+  color: #475569;
+  font-size: 13px;
+  padding: 4px 0;
+  line-height: 1.5;
+}
+
+.aidict-panel__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  flex-shrink: 0;
+}
+
+.aidict-secondary-button,
+.aidict-primary-button {
+  border: 0;
+  border-radius: 12px;
+  min-height: 40px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.aidict-secondary-button {
+  background: rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+}
+
+.aidict-primary-button {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  color: #fff7ed;
+}
+
+@keyframes aidict-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .aidict-panel {
+    width: min(410px, calc(100vw - 24px));
+  }
+}
+
+/* 必须放在最后，确保能覆盖所有组件的 display 属性 */
+.aidict-hidden {
+  display: none !important;
+}
+
+/* 浏览模式导航栏 */
+.aidict-panel__browse-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.aidict-browse-button {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(15, 118, 110, 0.1);
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.aidict-browse-button:hover:not(:disabled) {
+  background: rgba(15, 118, 110, 0.18);
+  transform: translateY(-1px);
+}
+
+.aidict-browse-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.aidict-browse-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.aidict-browse-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.aidict-browse-progress {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  min-width: 60px;
+  text-align: center;
+  flex-shrink: 0;
+}

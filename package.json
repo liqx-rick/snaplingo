@@ -1,0 +1,23 @@
+{
+  "name": "snaplingo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sync:vue": "powershell -Command \"New-Item -ItemType Directory -Force vendor | Out-Null; Copy-Item node_modules\\vue\\dist\\vue.global.prod.js vendor\\vue.global.prod.js\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liqx-rick/snaplingo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/liqx-rick/snaplingo/issues"
+  },
+  "homepage": "https://github.com/liqx-rick/snaplingo#readme",
+  "description": "AI selection translation browser extension MVP.",
+  "dependencies": {
+    "vue": "^3.5.13"
+  }
+}

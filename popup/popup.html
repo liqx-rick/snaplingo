@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SnapLingo AI</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <section class="popup__hero">
+        <div class="popup__header">
+          <div>
+            <p class="popup__eyebrow">SnapLingo AI</p>
+            <h1>划词翻译</h1>
+          </div>
+          <button type="button" id="openOptionsButton" class="popup__settings-icon" title="打开设置">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 1v6m0 6v6m-6-6H1m6 0h6m6 0h5"></path>
+              <path d="M19.4 15c.7-1.3 1.1-2.7 1.1-4.2 0-4.8-3.9-8.8-8.8-8.8S3 6 3 10.8c0 1.5.4 2.9 1.1 4.2"></path>
+            </svg>
+          </button>
+        </div>
+        <p class="popup__hint">选中文本后按 Alt + T，或点击网页中的 SL 按钮。</p>
+      </section>
+
+      <section class="popup__tabs">
+        <button type="button" id="tabFavorites" class="popup__tab active">记忆卡</button>
+        <button type="button" id="tabHistory" class="popup__tab">历史</button>
+      </section>
+
+      <div class="popup__main-content">
+        <!-- 左侧列表区域 -->
+        <div class="popup__list-panel">
+          <section class="popup__favorites" id="favoritesSection">
+            <div class="popup__section-header">
+              <h2>我的记忆卡</h2>
+              <button type="button" id="clearFavoritesButton" class="popup__clear-btn">清空记忆卡</button>
+            </div>
+            <ul id="favoritesList" class="popup__list"></ul>
+            <p class="popup__hint-text" id="memoryCardHint" style="display: none;">点击查看预览，↗ 在网页中浏览学习</p>
+          </section>
+
+          <section class="popup__history" id="historySection" style="display: none;">
+            <div class="popup__section-header">
+              <h2>翻译历史</h2>
+              <button type="button" id="clearHistoryButton" class="popup__clear-btn">清空历史</button>
+            </div>
+            <ul id="historyList" class="popup__list"></ul>
+          </section>
+        </div>
+        
+        <!-- 右侧预览面板 -->
+        <div class="popup__preview-panel">
+          <div id="previewCard" class="popup__preview-card">
+        <div class="preview-card__header">
+          <strong id="previewSource"></strong>
+          <span class="preview-card__type" id="previewType"></span>
+        </div>
+        <div class="preview-card__body">
+          <div class="preview-card__translation" id="previewTranslation"></div>
+          <div class="preview-card__explanation" id="previewExplanation"></div>
+          <div class="preview-card__phrases" id="previewPhrases"></div>
+        </div>
+          <div class="preview-card__footer">
+            <small>📚 学习快乐</small>
+          </div>
+        </div>
+        <div class="popup__preview-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <p>点击词条查看详情</p>
+          <small>Click to preview</small>
+        </div>
+      </div>
+      </div>
+    </main>
+
+    <script src="../vendor/marked.min.js"></script>
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>

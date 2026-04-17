@@ -1,0 +1,629 @@
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(20, 184, 166, 0.2), transparent 35%),
+    linear-gradient(180deg, #fffaf0 0%, #ffffff 100%);
+  font-family: "Segoe UI", "PingFang SC", sans-serif;
+  color: #0f172a;
+}
+
+.popup {
+  position: relative;
+  width: 650px;
+  min-height: 600px;
+  padding: 18px;
+}
+
+.popup__hero h1,
+.popup__section-header h2,
+.popup__hint,
+.popup__list,
+button {
+  margin: 0;
+}
+
+.popup__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.popup__eyebrow {
+  margin: 0 0 6px;
+  color: #0f766e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.popup__hero h1 {
+  font-size: 24px;
+}
+
+.popup__hint {
+  margin-top: 8px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.popup__settings-icon {
+  min-height: 36px;
+  min-width: 36px;
+  width: 36px;
+  padding: 8px;
+  background: rgba(15, 118, 110, 0.08);
+  color: #0f766e;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.popup__settings-icon:hover {
+  background: rgba(15, 118, 110, 0.15);
+  transform: rotate(20deg);
+}
+
+.popup__settings-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.ghost {
+  background: rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+}
+
+.popup__favorites {
+  /* margin-top removed - now in main-content */
+}
+
+.popup__history {
+  /* margin-top removed - now in main-content */
+}
+
+.popup__list span {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%; /* 确保不超出容器宽度 */
+}
+
+.popup__list time {
+  display: block;
+  margin-top: 4px;
+  color: #94a3b8;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popup__empty {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.popup__tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.popup__tab {
+  flex: 1;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: transparent;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.popup__tab.active {
+  background: white;
+  color: #0f766e;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.popup__tab:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.5);
+  color: #475569;
+}
+
+/* 主内容区域：双栏布局 */
+.popup__main-content {
+  display: flex;
+  gap: 16px;
+  margin-top: 18px;
+  align-items: flex-start;
+}
+
+/* 左侧列表面板 */
+.popup__list-panel {
+  flex: 1; /* 占据50%空间 */
+  min-width: 0;
+}
+
+/* 右侧预览面板 */
+.popup__preview-panel {
+  flex: 1; /* 占据50%空间 */
+  min-width: 0;
+  position: sticky;
+  top: 0;
+}
+
+.popup__section-header h2 {
+  font-size: 15px;
+}
+
+.popup__list {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* 列表滚动条样式 */
+.popup__list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.popup__list::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.05);
+  border-radius: 3px;
+}
+
+.popup__list::-webkit-scrollbar-thumb {
+  background: rgba(15, 118, 110, 0.2);
+  border-radius: 3px;
+}
+
+.popup__list::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 118, 110, 0.4);
+}
+
+.popup__list li {
+  position: relative;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  overflow: hidden; /* 防止横向滚动 */
+}
+
+.popup__list li.active {
+  background: rgba(20, 184, 166, 0.1);
+  border-color: rgba(15, 118, 110, 0.3);
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.1);
+}
+
+.popup__list strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #0f172a;
+}
+
+.popup__list-content {
+  flex: 1;
+  min-width: 0; /* 允许flexbox子元素收缩到内容以下 */
+  overflow: hidden; /* 防止内容溢出 */
+}
+
+.popup__list-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+  opacity: 0.5; /* 半透明显示，更容易被发现 */
+  transition: opacity 0.2s ease;
+}
+
+.popup__list li:hover .popup__list-actions {
+  opacity: 1;
+}
+
+.popup__browse-btn,
+.popup__delete-btn {
+  flex-shrink: 0;
+  min-height: 24px;
+  min-width: 24px;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  margin-top: 0;
+  background: transparent; /* 移除背景色 */
+}
+
+.popup__browse-btn {
+  color: #0f766e;
+}
+
+.popup__browse-btn:hover {
+  background: rgba(15, 118, 110, 0.1); /* 悬停时显示淡背景 */
+  transform: scale(1.1);
+}
+
+.popup__delete-btn {
+  color: #dc2626;
+}
+
+.popup__delete-btn:hover {
+  background: rgba(239, 68, 68, 0.1); /* 悬停时显示淡背景 */
+  transform: scale(1.1);
+}
+
+.popup__browse-btn svg,
+.popup__delete-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.popup__section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.popup__clear-btn {
+  min-height: 28px;
+  padding: 0 12px;
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.popup__clear-btn:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.popup__list li {
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.popup__list li:hover {
+  transform: translateX(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-color: rgba(15, 118, 110, 0.2);
+}
+
+.popup__list time {
+  display: block;
+  margin-top: 6px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.popup__favorites .popup__list span {
+  display: none;
+}
+
+.popup__favorites .popup__list strong {
+  flex: 1;
+}
+
+.popup__hint-text {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  background: rgba(15, 118, 110, 0.05);
+  border-radius: 8px;
+  color: #0f766e;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* 预览面板样式 */
+.popup__preview-card {
+  display: none;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  padding: 16px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.popup__preview-card.visible {
+  display: block;
+  animation: previewFadeIn 0.2s ease-out;
+}
+
+@keyframes previewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 预览占位符 */
+.popup__preview-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.02);
+  border: 2px dashed rgba(15, 23, 42, 0.1);
+  border-radius: 14px;
+  padding: 48px 24px;
+  text-align: center;
+  min-height: 280px;
+}
+
+.popup__preview-placeholder svg {
+  color: rgba(15, 118, 110, 0.3);
+  margin-bottom: 16px;
+}
+
+.popup__preview-placeholder p {
+  margin: 0 0 4px;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.popup__preview-placeholder small {
+  color: #94a3b8;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.popup__preview-card.visible ~ .popup__preview-placeholder {
+  display: none;
+}
+
+.preview-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid rgba(15, 23, 42, 0.08);
+}
+
+.preview-card__header strong {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 12px;
+}
+
+.preview-card__type {
+  padding: 4px 10px;
+  background: rgba(15, 118, 110, 0.1);
+  color: #0f766e;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.preview-card__body {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.preview-card__translation {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: rgba(20, 184, 166, 0.05);
+  border-radius: 8px;
+  color: #0f172a;
+  font-weight: 600;
+  border-left: 3px solid #14b8a6;
+}
+
+.preview-card__explanation {
+  margin-bottom: 12px;
+  color: #475569;
+}
+
+.preview-card__phrases {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: rgba(15, 23, 42, 0.03);
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.preview-card__phrases strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.preview-card__phrases ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.preview-card__phrases li {
+  padding: 4px 0;
+  color: #64748b;
+}
+
+.preview-card__footer {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  text-align: center;
+}
+
+.preview-card__footer small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* 记忆卡项相对定位（用于预览卡片定位参考） */
+/* 已不需要 - 使用右侧面板 */
+
+/* 预览卡片滚动条样式 */
+.popup__preview-card::-webkit-scrollbar {
+  width: 6px;
+}
+
+.popup__preview-card::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.05);
+  border-radius: 3px;
+}
+
+.popup__preview-card::-webkit-scrollbar-thumb {
+  background: rgba(15, 118, 110, 0.2);
+  border-radius: 3px;
+}
+
+.popup__preview-card::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 118, 110, 0.4);
+}
+
+/* Markdown 内容样式（用于预览卡片） */
+.preview-card__translation p,
+.preview-card__explanation p {
+  margin: 0 0 8px 0;
+}
+
+.preview-card__translation p:last-child,
+.preview-card__explanation p:last-child {
+  margin-bottom: 0;
+}
+
+.preview-card__translation strong,
+.preview-card__explanation strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.preview-card__translation em,
+.preview-card__explanation em {
+  font-style: italic;
+  color: #334155;
+}
+
+.preview-card__translation code,
+.preview-card__explanation code {
+  padding: 2px 6px;
+  background: rgba(15, 23, 42, 0.08);
+  border-radius: 4px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 12px;
+  color: #0f766e;
+}
+
+.preview-card__translation pre,
+.preview-card__explanation pre {
+  margin: 8px 0;
+  padding: 8px;
+  background: rgba(15, 23, 42, 0.05);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.preview-card__translation pre code,
+.preview-card__explanation pre code {
+  padding: 0;
+  background: none;
+  color: #334155;
+}
+
+.preview-card__translation ul,
+.preview-card__translation ol,
+.preview-card__explanation ul,
+.preview-card__explanation ol {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.preview-card__translation li,
+.preview-card__explanation li {
+  margin: 4px 0;
+  color: #475569;
+}
+
+.preview-card__translation a,
+.preview-card__explanation a {
+  color: #0f766e;
+  text-decoration: underline;
+}
+
+.preview-card__translation h1,
+.preview-card__translation h2,
+.preview-card__translation h3,
+.preview-card__explanation h1,
+.preview-card__explanation h2,
+.preview-card__explanation h3 {
+  margin: 10px 0 6px 0;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.preview-card__translation h1,
+.preview-card__explanation h1 {
+  font-size: 16px;
+}
+
+.preview-card__translation h2,
+.preview-card__explanation h2 {
+  font-size: 15px;
+}
+
+.preview-card__translation h3,
+.preview-card__explanation h3 {
+  font-size: 14px;
+}
