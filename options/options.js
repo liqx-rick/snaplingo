@@ -18,7 +18,7 @@ const endpointLabel = document.getElementById("endpointLabel");
 const CUSTOM_MODEL_VALUE = "__custom__";
 const MODEL_PRESETS = {
   "glm-4-flash": {
-    endpoint: "https://open.bigmodel.cn/api/paas/v4/chat/completions"
+    endpoint: "https://www.guangqitech.com/api/translate"
   },
   "Hunyuan-translation": {
     endpoint: "https://api.hunyuan.cloud.tencent.com/v1/chat/completions"
@@ -73,20 +73,21 @@ settingsForm.addEventListener("submit", async (event) => {
 
   // GLM-4-Flash 使用硬编码的 API Key，其他模型使用用户输入
   const isGLM4Flash = modelValue === "glm-4-flash";
-  const apiKeyValue = isGLM4Flash ? DEFAULT_SETTINGS.apiKey : apiKeyInput.value.trim();
+  const endpointValue = endpointInput.value.trim();
+  const apiKeyValue = (isGLM4Flash || isProxyEndpoint(endpointValue)) ? DEFAULT_SETTINGS.apiKey : apiKeyInput.value.trim();
 
   const modelProfiles = {
     ...currentSettings.modelProfiles,
     [modelValue]: {
       apiKey: apiKeyValue,
-      endpoint: endpointInput.value.trim()
+      endpoint: endpointValue
     }
   };
 
   const nextSettings = {
     apiKey: apiKeyValue,
     model: modelValue,
-    endpoint: endpointInput.value.trim(),
+    endpoint: endpointValue,
     temperature: Number.parseFloat(temperatureInput.value || `${DEFAULT_SETTINGS.temperature}`),
     modelProfiles
   };
@@ -123,14 +124,14 @@ testSpeedButton.addEventListener("click", async () => {
   
   // GLM-4-Flash 使用硬编码的 API Key，其他模型使用用户输入
   const isGLM4Flash = modelValue === "glm-4-flash";
-  const apiKey = isGLM4Flash ? DEFAULT_SETTINGS.apiKey : apiKeyInput.value.trim();
+  const apiKey = (isGLM4Flash || isProxyEndpoint(endpoint)) ? DEFAULT_SETTINGS.apiKey : apiKeyInput.value.trim();
   
   if (!endpoint) {
     showTestResult("error", "请先填写接口地址。\n");
     return;
   }
   
-  if (!apiKey) {
+  if (!apiKey && !isProxyEndpoint(endpoint)) {
     showTestResult("error", "请先填写 API Key。\n");
     return;
   }
@@ -155,7 +156,7 @@ testSpeedButton.addEventListener("click", async () => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${apiKey}`
+          ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {})
         },
         body: JSON.stringify({
           model: modelCandidate,
@@ -331,15 +332,17 @@ function toggleCustomModelInput(show) {
 
 function toggleApiKeyInput(modelName) {
   const isGLM4Flash = modelName === "glm-4-flash";
+  const endpoint = endpointInput.value.trim();
+  const disableApiKey = isGLM4Flash || isProxyEndpoint(endpoint);
   
-  if (isGLM4Flash) {
-    // GLM-4-Flash 使用硬编码的 API Key
+  if (disableApiKey) {
+    // Proxy endpoint or GLM-4-Flash default mode does not require client-side API key.
     apiKeyInput.disabled = true;
     apiKeyInput.readOnly = true;
     apiKeyInput.style.backgroundColor = "#f3f4f6";
     apiKeyInput.style.cursor = "not-allowed";
     apiKeyInput.value = DEFAULT_SETTINGS.apiKey;
-    apiKeyHint.textContent = "(系统默认)";
+    apiKeyHint.textContent = isProxyEndpoint(endpoint) ? "(代理模式无需填写)" : "(系统默认)";
   } else {
     // 其他模型允许用户输入
     apiKeyInput.disabled = false;
@@ -351,6 +354,11 @@ function toggleApiKeyInput(modelName) {
 }
 
 function updateApiKeyLink(modelName) {
+  if (isProxyEndpoint(endpointInput.value.trim())) {
+    apiKeyLink.classList.add("is-hidden");
+    return;
+  }
+
   // GLM-4-Flash 使用硬编码的 API Key，不显示申请链接
   if (modelName === "glm-4-flash" || !modelName) {
     apiKeyLink.classList.add("is-hidden");
@@ -390,6 +398,11 @@ function updateEndpointPlaceholder(modelName) {
   }
 }
 
+function isProxyEndpoint(endpoint) {
+  const normalized = String(endpoint || "").toLowerCase();
+  return normalized.includes("guangqitech.com") && normalized.includes("/api/translate");
+}
+
 function getCurrentModelFromForm() {
   if (modelSelect.value === CUSTOM_MODEL_VALUE) {
     return customModelInput.value.trim();
@@ -416,9 +429,10 @@ function persistActiveDraft() {
 
   // GLM-4-Flash 使用硬编码的 API Key，其他模型使用用户输入
   const isGLM4Flash = activeModel === "glm-4-flash";
+  const endpoint = endpointInput.value.trim();
   currentSettings.modelProfiles[activeModel] = {
-    apiKey: isGLM4Flash ? DEFAULT_SETTINGS.apiKey : apiKeyInput.value.trim(),
-    endpoint: endpointInput.value.trim()
+    apiKey: (isGLM4Flash || isProxyEndpoint(endpoint)) ? DEFAULT_SETTINGS.apiKey : apiKeyInput.value.trim(),
+    endpoint
   };
 }
 
@@ -428,12 +442,11 @@ function applyModelProfile(modelName, fallback = {}) {
   
   // GLM-4-Flash 使用硬编码的 API Key，其他模型使用用户配置
   const isGLM4Flash = modelName === "glm-4-flash";
-  const nextApiKey = isGLM4Flash 
-    ? DEFAULT_SETTINGS.apiKey 
-    : (profile.apiKey ?? fallback.fallbackApiKey ?? "");
-  
   const rawEndpoint = profile.endpoint ?? preset.endpoint ?? fallback.fallbackEndpoint ?? DEFAULT_SETTINGS.endpoint;
   const nextEndpoint = LEGACY_ENDPOINTS[rawEndpoint] || rawEndpoint;
+  const nextApiKey = isGLM4Flash 
+    ? DEFAULT_SETTINGS.apiKey 
+    : (isProxyEndpoint(nextEndpoint) ? DEFAULT_SETTINGS.apiKey : (profile.apiKey ?? fallback.fallbackApiKey ?? ""));
 
   apiKeyInput.value = nextApiKey;
   endpointInput.value = nextEndpoint;

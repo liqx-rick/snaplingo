@@ -165,7 +165,10 @@ async function toggleFavorite(payload) {
 }
 
 function ensureApiKey(settings) {
-  if (!settings?.apiKey) {
+  const endpoint = String(settings?.endpoint || "").toLowerCase();
+  const isProxyEndpoint = endpoint.includes("/api/translate") && endpoint.includes("guangqitech.com");
+
+  if (!settings?.apiKey && !isProxyEndpoint) {
     throw new Error("API Key 未配置。请先在插件设置页填写 API Key。");
   }
 }

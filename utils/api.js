@@ -21,12 +21,16 @@ export async function callChatCompletion({ settings, prompt }) {
     let lastFailure = null;
 
     for (const model of candidateModels) {
+      const headers = {
+        "Content-Type": "application/json"
+      };
+      if (settings.apiKey) {
+        headers.Authorization = `Bearer ${settings.apiKey}`;
+      }
+
       const response = await fetch(settings.endpoint, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${settings.apiKey}`
-        },
+        headers,
         body: JSON.stringify({
           model,
           temperature: settings.temperature,

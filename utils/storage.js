@@ -7,10 +7,11 @@ export const STORAGE_KEYS = {
 export const FAVORITES_LIMIT = 200;
 export const HISTORY_LIMIT = 100;
 
-// Default settings - API Key must be configured by user
+// Default settings - apiKey is intentionally empty here.
+// The real default key is injected at runtime from storage.local.js (excluded from git).
 const DEFAULT_SETTINGS = {
-  apiKey: "", // User must configure their own API key in settings
-  endpoint: "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  apiKey: "",
+  endpoint: "https://www.guangqitech.com/api/translate",
   model: "glm-4-flash",
   temperature: 0.2
 };
@@ -30,6 +31,20 @@ const localSettingsReady = import('./storage.local.js')
 
 export { DEFAULT_SETTINGS };
 
+function normalizeSettingsWithFallback(settings = {}) {
+  const merged = {
+    ...DEFAULT_SETTINGS,
+    ...settings
+  };
+
+  // If stored apiKey is empty, always fall back to the built-in default key.
+  if (!merged.apiKey) {
+    merged.apiKey = DEFAULT_SETTINGS.apiKey;
+  }
+
+  return merged;
+}
+
 export async function initializeStorage() {
   try {
     await localSettingsReady;
@@ -37,6 +52,12 @@ export async function initializeStorage() {
 
     if (!current[STORAGE_KEYS.settings]) {
       await chrome.storage.local.set({ [STORAGE_KEYS.settings]: DEFAULT_SETTINGS });
+    } else {
+      const normalizedSettings = normalizeSettingsWithFallback(current[STORAGE_KEYS.settings]);
+      const shouldMigrateApiKey = !current[STORAGE_KEYS.settings]?.apiKey && !!normalizedSettings.apiKey;
+      if (shouldMigrateApiKey) {
+        await chrome.storage.local.set({ [STORAGE_KEYS.settings]: normalizedSettings });
+      }
     }
 
     if (!Array.isArray(current[STORAGE_KEYS.favorites])) {
@@ -57,10 +78,7 @@ export async function getSettings() {
   try {
     await localSettingsReady;
     const result = await chrome.storage.local.get(STORAGE_KEYS.settings);
-    return {
-      ...DEFAULT_SETTINGS,
-      ...(result[STORAGE_KEYS.settings] || {})
-    };
+    return normalizeSettingsWithFallback(result[STORAGE_KEYS.settings] || {});
   } catch (error) {
     console.warn('[SnapLingo] Failed to get settings from storage:', error);
     return { ...DEFAULT_SETTINGS };

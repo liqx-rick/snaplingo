@@ -49,6 +49,17 @@ foreach ($path in $includePaths) {
     }
 }
 
+# Remove local development files that must not be distributed (contain private API keys)
+Write-Host "`n移除本地开发文件..." -ForegroundColor Cyan
+Get-ChildItem -Path $tempDir -Recurse -Filter "*.local.js" | ForEach-Object {
+    Remove-Item -Force $_.FullName
+    Write-Host "  Removed $($_.FullName.Replace($tempDir, ''))" -ForegroundColor Yellow
+}
+Get-ChildItem -Path $tempDir -Recurse -Filter "*.local.json" | ForEach-Object {
+    Remove-Item -Force $_.FullName
+    Write-Host "  Removed $($_.FullName.Replace($tempDir, ''))" -ForegroundColor Yellow
+}
+
 # Verify required files
 Write-Host "`n验证打包内容..." -ForegroundColor Cyan
 
